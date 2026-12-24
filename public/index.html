@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d16"><title>LIGHT WAR AR</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="lobby" class="lobby">
+  <div class="brand">LIGHT<span>WAR</span><small>AR LASER TAG</small></div>
+  <p class="eyebrow">SUA CASA É A ARENA</p><h1>ENTRE NA<br><em>PARTIDA.</em></h1>
+  <p class="intro">Aponte a câmera traseira para o ambiente, mantenha-se parado e dispute uma partida virtual com seu amigo.</p>
+  <label>SEU CODINOME<input id="playerName" maxlength="18" value="Jogador 1"></label>
+  <label>CÓDIGO DA SALA<input id="roomCode" maxlength="8" placeholder="EX.: LUZ7"></label>
+  <button id="joinBtn" class="mainbtn">ENTRAR NA ARENA</button>
+  <button id="createBtn" class="altbtn">CRIAR SALA</button>
+  <p id="lobbyError" class="error"></p>
+  <p class="fine">Jogo virtual para maiores de 18 anos. Jogue somente em espaço privado, iluminado e livre de obstáculos. Não use armas reais, não corra e não caminhe durante a partida.</p>
+</main>
+
+<main id="game" class="game hidden">
+  <video id="localVideo" autoplay muted playsinline></video>
+  <div class="camera-shade"></div>
+  <header class="hud-top">
+    <div class="brand-mini">LIGHT<span>WAR</span></div>
+    <div class="wave">ROUND <b id="round">01</b></div>
+    <button id="pauseBtn" class="pause">Ⅱ</button>
+  </header>
+  <div class="score-hud">
+    <div><small>VOCÊ</small><b id="myScore">0</b></div>
+    <div class="timer" id="roomLabel">SALA -----</div>
+    <div><small>AMIGO</small><b id="theirScore">0</b></div>
+  </div>
+
+  <div class="enemy-feed" id="enemyFeed">
+    <video id="remoteVideo" autoplay playsinline></video>
+    <div id="remoteWait">AGUARDANDO<br>JOGADOR 2</div>
+    <span class="feed-label">CÂMERA DO OPONENTE</span>
+  </div>
+
+  <div class="target-reticle"><i></i><b>+</b><small>ALVO</small></div>
+  <div class="drone drone-one">✦</div><div class="drone drone-two">✧</div>
+  <div class="left-meter"><small>VIDA</small><b id="myHp">100</b><div class="vertical-bar"><i id="myHpBar"></i></div></div>
+  <div class="right-meter"><small>OPONENTE</small><b id="enemyHp">100</b><div class="vertical-bar red"><i id="enemyHpBar"></i></div></div>
+
+  <div class="blaster-wrap" aria-hidden="true">
+    <svg class="blaster" viewBox="0 0 440 330" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="gun" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8ceaff"/><stop offset=".35" stop-color="#1679c9"/><stop offset="1" stop-color="#081c38"/></linearGradient></defs>
+      <path d="M175 330 191 218 230 185 330 190 410 220 440 330Z" fill="#101b2b"/>
+      <path d="M0 235 105 188 250 166 345 190 440 245 405 278 250 230 130 250 70 330 0 330Z" fill="url(#gun)" stroke="#83eaff" stroke-width="5"/>
+      <path d="M145 199 270 155 358 171 393 208 274 219 172 239Z" fill="#122b4b" stroke="#4ccaff" stroke-width="5"/>
+      <path d="M235 164 245 104 302 94 324 166Z" fill="#0a1527" stroke="#62dcff" stroke-width="5"/>
+      <path d="M250 112 292 112 298 145 245 145Z" fill="#6beaff" opacity=".8"/>
+      <path d="M280 220 340 218 380 242 305 246Z" fill="#061225"/>
+      <path d="M165 250 210 236 240 330 112 330Z" fill="#0b1729"/>
+      <path d="M40 252 130 225 152 241 67 278Z" fill="#9bf2ff" opacity=".8"/>
+      <path d="M190 202 220 190 233 207 200 218Z" fill="#e9fcff"/>
+    </svg>
+  </div>
+
+  <div class="bottom-hud">
+    <div class="ammo"><small>ENERGIA</small><b id="ammo">∞</b></div>
+    <button id="fireBtn" class="fire" disabled><span>◎</span><b>TAG</b></button>
+    <button id="reloadBtn" class="utility">↻<small>RESET</small></button>
+  </div>
+  <div class="message" id="gameMessage">Crie uma sala e convide seu amigo.</div>
+  <div id="flash" class="flash hidden"></div>
+  <div id="pausePanel" class="pause-panel hidden"><h2>PAUSADO</h2><p id="pauseText">A partida está pausada.</p><button id="resumeBtn" class="mainbtn">VOLTAR</button><button id="shareBtn" class="altbtn">COPIAR CONVITE</button><button id="leaveBtn" class="altbtn">SAIR DA PARTIDA</button></div>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
